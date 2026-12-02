@@ -7,6 +7,7 @@ const ContestPage = () => {
     ...base,
     introVideo: null,
     infoSessionUrl: "https://linktr.ee/STARTcontest",
+    registrationUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdy6wIGBhYpZPqHRbnCb9yTTBtKntW8vPBn5lbDBONbSRjuXQ/viewform?usp=header",
     media: [
       {
         type: "photo",
