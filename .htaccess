@@ -1,2 +1,7 @@
 RewriteEngine On
-RewriteRule ^(events|about|partners|rtss|contest|workshops)/?$ index.html [END]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+
+RewriteRule ^ index.html [END]

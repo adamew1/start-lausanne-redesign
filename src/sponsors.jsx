@@ -16,6 +16,7 @@ const PARTNER_GROUPS = [
     title: "Sponsors and supporters",
     description: "These organisations have contributed funding, prizes or services to our events.",
     partners: [
+      { name: "FiduConsult", logo: "fiduconsult.png", url: "https://fiduconsult.ch/" },
       { name: "QoQa", logo: "qoqa.png", url: "https://www.qoqa.ch/" },
       { name: "Walder Wyss", logo: "walderwyss-logo.png", url: "https://www.walderwyss.com/" },
       { name: "GENILEM", logo: "genilem.png", url: "https://genilem.ch/" },
