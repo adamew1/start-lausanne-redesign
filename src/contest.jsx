@@ -11,6 +11,8 @@ const ContestPage = () => {
 .contest-landing details summary { cursor: pointer; list-style: none; }
 .contest-landing details summary::-webkit-details-marker { display: none; }
 .contest-landing details[open] .faq-plus { transform: rotate(45deg); display: inline-block; }
+.contest-landing .cal-hint { display: none; }
+@media (max-width: 1140px) { .contest-landing .cal-hint { display: block; } }
 .contest-landing section#top > div:first-child > div:last-child { padding-top: 180px !important; }
 .contest-landing [aria-disabled="true"] { opacity: .65; cursor: not-allowed; }
 @media (max-width: 767px) {
@@ -74,9 +76,9 @@ const ContestPage = () => {
                   </span>
                 </div>
                 <p style={{margin: "0", fontSize: "14px", lineHeight: "1.6", color: "rgba(255,255,255,0.9)", maxWidth: "300px"}}>
-                  Applications close on
+                  Applications close on{" "}
                   <strong style={{color: "#fff"}}>
-                    [DEADLINE DATE]
+                    28 February 2027
                   </strong>
                   <br />
                   Free · 5-minute application · Open to students from every Swiss university
@@ -105,7 +107,7 @@ const ContestPage = () => {
             </div>
             <div style={{background: "#091D52", padding: "26px 28px"}}>
               <div style={{fontSize: "40px", fontWeight: "900", color: "#FF671F"}}>
-                [N]
+                4
               </div>
               <div style={{fontSize: "13px", fontWeight: "600", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.82)"}}>
                 expert coaches
@@ -121,10 +123,10 @@ const ContestPage = () => {
             </div>
             <div style={{background: "#091D52", padding: "26px 28px"}}>
               <div style={{fontSize: "40px", fontWeight: "900", color: "#FF671F"}}>
-                15
+                16
               </div>
               <div style={{fontSize: "13px", fontWeight: "600", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.82)"}}>
-                editions since [YEAR]
+                editions since 2011
               </div>
             </div>
             <div style={{background: "#091D52", padding: "26px 28px"}}>
@@ -189,10 +191,10 @@ const ContestPage = () => {
                 </path>
               </svg>
               <h3 style={{margin: "0", fontSize: "20px", fontWeight: "700"}}>
-                New: networking events
+                New: side events
               </h3>
               <p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "rgba(255,255,255,0.82)"}}>
-                Kick-off evening, brunch, dinner with the jury: meet founders, partners and maybe your future co-founder.
+                Optional side events: coworking night, startup visit, bowling or laser game, brunch for finalists. Meet founders, partners and maybe your future co-founder.
               </p>
             </div>
             <div style={{background: "#112E69", borderRadius: "22px", padding: "30px", display: "flex", flexDirection: "column", gap: "14px"}}>
@@ -234,7 +236,7 @@ const ContestPage = () => {
                   01
                 </span>
                 <span style={{fontSize: "12px", fontWeight: "700", color: "#20417E"}}>
-                  [DATE] March
+                  Thu 18 March
                 </span>
               </div>
               <h3 style={{margin: "0", fontSize: "21px", fontWeight: "800"}}>
@@ -250,7 +252,7 @@ const ContestPage = () => {
                   02
                 </span>
                 <span style={{fontSize: "12px", fontWeight: "700", color: "#20417E"}}>
-                  [DATE] March
+                  Thu 8 April
                 </span>
               </div>
               <h3 style={{margin: "0", fontSize: "21px", fontWeight: "800"}}>
@@ -266,7 +268,7 @@ const ContestPage = () => {
                   03
                 </span>
                 <span style={{fontSize: "12px", fontWeight: "700", color: "#20417E"}}>
-                  [DATE] April
+                  Thu 29 April
                 </span>
               </div>
               <h3 style={{margin: "0", fontSize: "21px", fontWeight: "800"}}>
@@ -282,33 +284,459 @@ const ContestPage = () => {
                   04
                 </span>
                 <span style={{fontSize: "12px", fontWeight: "700", color: "#20417E"}}>
-                  [DATE] May
+                  Fri 21 May · Final
                 </span>
               </div>
               <h3 style={{margin: "0", fontSize: "21px", fontWeight: "800"}}>
                 Pitch Deck
               </h3>
               <p style={{margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#333"}}>
-                Your complete deck, pitched to the jury. The best teams go to the final.
+                Your complete deck, pitched live to the jury and the audience at the grand final.
               </p>
             </div>
           </div>
           <div style={{background: "#001E62", color: "#fff", borderRadius: "26px", padding: "36px 40px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "28px", flexWrap: "wrap"}}>
             <div style={{display: "flex", flexDirection: "column", gap: "8px"}}>
               <span style={{fontSize: "12px", fontWeight: "700", letterSpacing: "2px", textTransform: "uppercase", color: "#FF671F"}}>
-                Grand final · [FINAL DATE] May 2027
+                Grand final · Friday 21 May 2027
               </span>
               <span style={{fontSize: "30px", fontWeight: "900", textTransform: "uppercase"}}>
                 Finalists pitch live at the Nucléo
               </span>
               <span style={{fontSize: "15px", color: "rgba(255,255,255,0.82)"}}>
-                Jury deliberation, partners and guests in the room, winner announced on the night.
+                After each stage, every team gets written feedback from the jury the next day. At the final, the winner is announced on the night.
               </span>
             </div>
             <a href="#apply" style={{background: "#FF671F", color: "#00002C", borderRadius: "999px", padding: "16px 28px", fontSize: "13px", fontWeight: "800", letterSpacing: "1.4px", textTransform: "uppercase", textDecoration: "none"}}>
               Join the race →
             </a>
           </div>
+        </div>
+      </section>
+      <section id="calendar" style={{"background": "#001E62", "padding": "112px 0"}}>
+        <div style={{"maxWidth": "1200px", "margin": "0 auto", "padding": "0 32px", "display": "flex", "flexDirection": "column", "gap": "40px"}}>
+          <div style={{"display": "flex", "justifyContent": "space-between", "alignItems": "flex-end", "gap": "28px", "flexWrap": "wrap"}}>
+            <div style={{"display": "flex", "flexDirection": "column", "gap": "16px", "maxWidth": "680px"}}>
+              <div style={{"fontSize": "12px", "fontWeight": "700", "letterSpacing": "2px", "textTransform": "uppercase", "color": "#FF671F"}}>
+                Season calendar
+              </div>
+              <h2 style={{"margin": "0", "fontSize": "48px", "lineHeight": "1.12", "fontWeight": "800", "letterSpacing": "-1px", "textTransform": "uppercase"}}>
+                12 weeks,
+                <span style={{"color": "#FF671F"}}>
+                  5 big moments
+                </span>
+                ,
+                <br />
+                and a lot of
+                <span style={{"display": "inline-block", "background": "#fff", "color": "#001E62", "padding": "0 14px", "borderRadius": "12px", "transform": "rotate(-1.5deg)"}}>
+                  good times
+                </span>
+              </h2>
+            </div>
+            <div style={{"display": "flex", "gap": "20px", "flexWrap": "wrap"}}>
+              <span style={{"display": "flex", "alignItems": "center", "gap": "8px", "fontSize": "13px", "fontWeight": "700"}}>
+                <span style={{"width": "14px", "height": "14px", "borderRadius": "999px", "background": "#FF671F"}}>
+                </span>
+                Main events
+              </span>
+              <span style={{"display": "flex", "alignItems": "center", "gap": "8px", "fontSize": "13px", "fontWeight": "700"}}>
+                <span style={{"width": "14px", "height": "14px", "borderRadius": "999px", "background": "#7FA7FF"}}>
+                </span>
+                Workshops
+              </span>
+              <span style={{"display": "flex", "alignItems": "center", "gap": "8px", "fontSize": "13px", "fontWeight": "700"}}>
+                <span style={{"width": "14px", "height": "14px", "borderRadius": "4px", "background": "#FFFFFF"}}>
+                </span>
+                Side events · optional
+              </span>
+            </div>
+          </div>
+          <div className="cal-scroll" style={{"overflowX": "auto", "margin": "0 -32px", "padding": "8px 32px 24px"}}>
+            <div style={{"minWidth": "1080px"}}>
+              <div style={{"position": "relative", "height": "260px", "margin": "0 4px"}}>
+                <span style={{"position": "absolute", "left": "0%", "bottom": "-20px", "width": "2px", "height": "44px", "marginLeft": "-1px", "background": "#FF671F"}}>
+                </span>
+                <span style={{"position": "absolute", "left": "25%", "bottom": "-20px", "width": "2px", "height": "168px", "marginLeft": "-1px", "background": "#FF671F"}}>
+                </span>
+                <span style={{"position": "absolute", "left": "50%", "bottom": "-20px", "width": "2px", "height": "44px", "marginLeft": "-1px", "background": "#FF671F"}}>
+                </span>
+                <span style={{"position": "absolute", "left": "75%", "bottom": "-20px", "width": "2px", "height": "168px", "marginLeft": "-1px", "background": "#FF671F"}}>
+                </span>
+                <span style={{"position": "absolute", "left": "100%", "bottom": "-20px", "width": "2px", "height": "44px", "marginLeft": "-1px", "background": "#FF671F"}}>
+                </span>
+                <div style={{"position": "absolute", "left": "0%", "bottom": "24px", "transform": "none", "width": "210px", "boxSizing": "border-box", "background": "#FF671F", "color": "#00002C", "borderRadius": "18px", "padding": "14px 16px", "boxShadow": "0 14px 30px rgba(0,0,44,0.35)", "display": "flex", "flexDirection": "column", "gap": "3px"}}>
+                  <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "1.4px", "textTransform": "uppercase"}}>
+                    Launch
+                  </span>
+                  <span style={{"fontSize": "19px", "fontWeight": "900", "lineHeight": "1.15", "textTransform": "uppercase"}}>
+                    Kick-off
+                  </span>
+                  <span style={{"fontSize": "13px", "fontWeight": "700"}}>
+                    1 Mar · Polydôme
+                  </span>
+                </div>
+                <div style={{"position": "absolute", "left": "25%", "bottom": "148px", "transform": "translateX(-50%)", "width": "210px", "boxSizing": "border-box", "background": "#FF671F", "color": "#00002C", "borderRadius": "18px", "padding": "14px 16px", "boxShadow": "0 14px 30px rgba(0,0,44,0.35)", "display": "flex", "flexDirection": "column", "gap": "3px"}}>
+                  <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "1.4px", "textTransform": "uppercase"}}>
+                    Stage 1
+                  </span>
+                  <span style={{"fontSize": "19px", "fontWeight": "900", "lineHeight": "1.15", "textTransform": "uppercase"}}>
+                    Elevator Pitch
+                  </span>
+                  <span style={{"fontSize": "13px", "fontWeight": "700"}}>
+                    18 Mar · Villanova
+                  </span>
+                </div>
+                <div style={{"position": "absolute", "left": "50%", "bottom": "24px", "transform": "translateX(-50%)", "width": "210px", "boxSizing": "border-box", "background": "#FF671F", "color": "#00002C", "borderRadius": "18px", "padding": "14px 16px", "boxShadow": "0 14px 30px rgba(0,0,44,0.35)", "display": "flex", "flexDirection": "column", "gap": "3px"}}>
+                  <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "1.4px", "textTransform": "uppercase"}}>
+                    Stage 2
+                  </span>
+                  <span style={{"fontSize": "19px", "fontWeight": "900", "lineHeight": "1.15", "textTransform": "uppercase"}}>
+                    Value Proposition
+                  </span>
+                  <span style={{"fontSize": "13px", "fontWeight": "700"}}>
+                    8 Apr · Villanova
+                  </span>
+                </div>
+                <div style={{"position": "absolute", "left": "75%", "bottom": "148px", "transform": "translateX(-50%)", "width": "210px", "boxSizing": "border-box", "background": "#FF671F", "color": "#00002C", "borderRadius": "18px", "padding": "14px 16px", "boxShadow": "0 14px 30px rgba(0,0,44,0.35)", "display": "flex", "flexDirection": "column", "gap": "3px"}}>
+                  <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "1.4px", "textTransform": "uppercase"}}>
+                    Stage 3
+                  </span>
+                  <span style={{"fontSize": "19px", "fontWeight": "900", "lineHeight": "1.15", "textTransform": "uppercase"}}>
+                    Business Model
+                  </span>
+                  <span style={{"fontSize": "13px", "fontWeight": "700"}}>
+                    29 Apr · Villanova
+                  </span>
+                </div>
+                <div style={{"position": "absolute", "left": "100%", "bottom": "24px", "transform": "translateX(-100%)", "width": "210px", "boxSizing": "border-box", "background": "#FF671F", "color": "#00002C", "borderRadius": "18px", "padding": "14px 16px", "boxShadow": "0 0 0 6px rgba(255,103,31,0.25), 0 18px 40px rgba(0,0,44,0.4)", "display": "flex", "flexDirection": "column", "gap": "3px"}}>
+                  <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "1.4px", "textTransform": "uppercase"}}>
+                    Stage 4 · Final
+                  </span>
+                  <span style={{"fontSize": "22px", "fontWeight": "900", "lineHeight": "1.15", "textTransform": "uppercase"}}>
+                    Pitch Deck
+                  </span>
+                  <span style={{"fontSize": "13px", "fontWeight": "700"}}>
+                    21 May · Nucléo
+                  </span>
+                </div>
+              </div>
+              <div style={{"position": "relative", "height": "56px", "margin": "0 4px"}}>
+                <div style={{"position": "absolute", "left": "0", "right": "0", "top": "50%", "height": "10px", "marginTop": "-5px", "borderRadius": "999px", "background": "linear-gradient(90deg, #20417E, #FF671F)"}}>
+                </div>
+                <span style={{"position": "absolute", "left": "2%", "top": "40px", "fontSize": "11px", "fontWeight": "800", "letterSpacing": "2px", "color": "rgba(255,255,255,0.6)"}}>
+                  MARCH
+                </span>
+                <span style={{"position": "absolute", "left": "38.5%", "top": "40px", "fontSize": "11px", "fontWeight": "800", "letterSpacing": "2px", "color": "rgba(255,255,255,0.6)"}}>
+                  APRIL
+                </span>
+                <span style={{"position": "absolute", "left": "77.5%", "top": "40px", "fontSize": "11px", "fontWeight": "800", "letterSpacing": "2px", "color": "rgba(255,255,255,0.6)"}}>
+                  MAY
+                </span>
+                <span style={{"position": "absolute", "left": "0%", "top": "50%", "width": "22px", "height": "22px", "margin": "-11px 0 0 -11px", "borderRadius": "999px", "background": "#FF671F", "border": "5px solid #001E62", "boxSizing": "border-box"}}>
+                </span>
+                <span style={{"position": "absolute", "left": "25%", "top": "50%", "width": "22px", "height": "22px", "margin": "-11px 0 0 -11px", "borderRadius": "999px", "background": "#FF671F", "border": "5px solid #001E62", "boxSizing": "border-box"}}>
+                </span>
+                <span style={{"position": "absolute", "left": "50%", "top": "50%", "width": "22px", "height": "22px", "margin": "-11px 0 0 -11px", "borderRadius": "999px", "background": "#FF671F", "border": "5px solid #001E62", "boxSizing": "border-box"}}>
+                </span>
+                <span style={{"position": "absolute", "left": "75%", "top": "50%", "width": "22px", "height": "22px", "margin": "-11px 0 0 -11px", "borderRadius": "999px", "background": "#FF671F", "border": "5px solid #001E62", "boxSizing": "border-box"}}>
+                </span>
+                <span style={{"position": "absolute", "left": "100%", "top": "50%", "width": "30px", "height": "30px", "margin": "-15px 0 0 -15px", "borderRadius": "999px", "background": "#FF671F", "border": "5px solid #001E62", "boxSizing": "border-box"}}>
+                </span>
+              </div>
+              <div style={{"display": "grid", "gridTemplateColumns": "repeat(4, minmax(0, 1fr))", "marginTop": "18px", "rowGap": "22px"}}>
+                <div style={{"padding": "0 14px", "minWidth": "0", "display": "flex", "flexDirection": "column"}}>
+                  <div style={{"display": "flex", "flexDirection": "column", "gap": "4px"}}>
+                    <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "1.6px", "textTransform": "uppercase", "color": "rgba(255,255,255,0.6)"}}>
+                      Phase 1 · Weeks 1–3
+                    </span>
+                    <span style={{"fontSize": "20px", "fontWeight": "800"}}>
+                      Sharpen the idea
+                    </span>
+                  </div>
+                </div>
+                <div style={{"padding": "0 14px", "minWidth": "0", "display": "flex", "flexDirection": "column"}}>
+                  <div style={{"display": "flex", "flexDirection": "column", "gap": "4px"}}>
+                    <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "1.6px", "textTransform": "uppercase", "color": "rgba(255,255,255,0.6)"}}>
+                      Phase 2 · Weeks 3–6
+                    </span>
+                    <span style={{"fontSize": "20px", "fontWeight": "800"}}>
+                      Find your customer
+                    </span>
+                  </div>
+                </div>
+                <div style={{"padding": "0 14px", "minWidth": "0", "display": "flex", "flexDirection": "column"}}>
+                  <div style={{"display": "flex", "flexDirection": "column", "gap": "4px"}}>
+                    <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "1.6px", "textTransform": "uppercase", "color": "rgba(255,255,255,0.6)"}}>
+                      Phase 3 · Weeks 6–9
+                    </span>
+                    <span style={{"fontSize": "20px", "fontWeight": "800"}}>
+                      Make it viable
+                    </span>
+                  </div>
+                </div>
+                <div style={{"padding": "0 14px", "minWidth": "0", "display": "flex", "flexDirection": "column"}}>
+                  <div style={{"display": "flex", "flexDirection": "column", "gap": "4px"}}>
+                    <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "1.6px", "textTransform": "uppercase", "color": "rgba(255,255,255,0.6)"}}>
+                      Phase 4 · Weeks 9–12
+                    </span>
+                    <span style={{"fontSize": "20px", "fontWeight": "800"}}>
+                      Get final-ready
+                    </span>
+                  </div>
+                </div>
+                <div style={{"padding": "0 14px", "minWidth": "0", "display": "flex", "flexDirection": "column"}}>
+                  <div style={{"flex": "1", "position": "relative", "transform": "rotate(-1.5deg)", "background": "#fff", "color": "#001E62", "borderRadius": "18px", "display": "flex", "boxShadow": "0 18px 36px rgba(0,0,44,0.45)"}}>
+                    <span style={{"position": "absolute", "left": "66px", "top": "-9px", "width": "18px", "height": "18px", "borderRadius": "999px", "background": "#001E62"}}>
+                    </span>
+                    <span style={{"position": "absolute", "left": "66px", "bottom": "-9px", "width": "18px", "height": "18px", "borderRadius": "999px", "background": "#001E62"}}>
+                    </span>
+                    <div style={{"flex": "none", "width": "75px", "display": "flex", "flexDirection": "column", "alignItems": "center", "justifyContent": "center", "borderRight": "2px dashed rgba(0,30,98,0.3)", "padding": "16px 0", "color": "#C2410C"}}>
+                      <span style={{"fontSize": "30px", "fontWeight": "900", "lineHeight": "1"}}>
+                        5
+                      </span>
+                      <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "1px", "textTransform": "uppercase"}}>
+                        Mar
+                      </span>
+                    </div>
+                    <div style={{"padding": "16px 16px 16px 18px", "display": "flex", "flexDirection": "column", "gap": "4px", "minWidth": "0"}}>
+                      <span style={{"display": "flex", "alignItems": "center", "gap": "6px", "fontSize": "10px", "fontWeight": "800", "letterSpacing": "1.4px", "textTransform": "uppercase", "color": "#C2410C"}}>
+                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6">
+                          </path>
+                        </svg>
+                        Side event
+                      </span>
+                      <span style={{"fontSize": "17px", "fontWeight": "800", "lineHeight": "1.2"}}>
+                        Coworking night
+                      </span>
+                      <span style={{"fontSize": "13px", "lineHeight": "1.4", "color": "#333"}}>
+                        Build with the other teams, coaches in the room, pizza and board games.
+                      </span>
+                      <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "0.8px", "textTransform": "uppercase", "color": "#20417E"}}>
+                        The Station
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div style={{"padding": "0 14px", "minWidth": "0", "display": "flex", "flexDirection": "column"}}>
+                  <div style={{"flex": "1", "position": "relative", "transform": "rotate(1.5deg)", "background": "#fff", "color": "#001E62", "borderRadius": "18px", "display": "flex", "boxShadow": "0 18px 36px rgba(0,0,44,0.45)"}}>
+                    <span style={{"position": "absolute", "left": "66px", "top": "-9px", "width": "18px", "height": "18px", "borderRadius": "999px", "background": "#001E62"}}>
+                    </span>
+                    <span style={{"position": "absolute", "left": "66px", "bottom": "-9px", "width": "18px", "height": "18px", "borderRadius": "999px", "background": "#001E62"}}>
+                    </span>
+                    <div style={{"flex": "none", "width": "75px", "display": "flex", "flexDirection": "column", "alignItems": "center", "justifyContent": "center", "borderRight": "2px dashed rgba(0,30,98,0.3)", "padding": "16px 0", "color": "#C2410C"}}>
+                      <span style={{"fontSize": "30px", "fontWeight": "900", "lineHeight": "1"}}>
+                        26
+                      </span>
+                      <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "1px", "textTransform": "uppercase"}}>
+                        Mar
+                      </span>
+                    </div>
+                    <div style={{"padding": "16px 16px 16px 18px", "display": "flex", "flexDirection": "column", "gap": "4px", "minWidth": "0"}}>
+                      <span style={{"display": "flex", "alignItems": "center", "gap": "6px", "fontSize": "10px", "fontWeight": "800", "letterSpacing": "1.4px", "textTransform": "uppercase", "color": "#C2410C"}}>
+                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6">
+                          </path>
+                        </svg>
+                        Side event
+                      </span>
+                      <span style={{"fontSize": "17px", "fontWeight": "800", "lineHeight": "1.2"}}>
+                        Startup visit
+                      </span>
+                      <span style={{"fontSize": "13px", "lineHeight": "1.4", "color": "#333"}}>
+                        See how real startups work and make money, day to day.
+                      </span>
+                      <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "0.8px", "textTransform": "uppercase", "color": "#20417E"}}>
+                        Location TBA
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div style={{"padding": "0 14px", "minWidth": "0", "display": "flex", "flexDirection": "column"}}>
+                  <div style={{"flex": "1", "position": "relative", "transform": "rotate(-1.5deg)", "background": "#fff", "color": "#001E62", "borderRadius": "18px", "display": "flex", "boxShadow": "0 18px 36px rgba(0,0,44,0.45)"}}>
+                    <span style={{"position": "absolute", "left": "66px", "top": "-9px", "width": "18px", "height": "18px", "borderRadius": "999px", "background": "#001E62"}}>
+                    </span>
+                    <span style={{"position": "absolute", "left": "66px", "bottom": "-9px", "width": "18px", "height": "18px", "borderRadius": "999px", "background": "#001E62"}}>
+                    </span>
+                    <div style={{"flex": "none", "width": "75px", "display": "flex", "flexDirection": "column", "alignItems": "center", "justifyContent": "center", "borderRight": "2px dashed rgba(0,30,98,0.3)", "padding": "16px 0", "color": "#C2410C"}}>
+                      <span style={{"fontSize": "30px", "fontWeight": "900", "lineHeight": "1"}}>
+                        16
+                      </span>
+                      <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "1px", "textTransform": "uppercase"}}>
+                        Apr
+                      </span>
+                    </div>
+                    <div style={{"padding": "16px 16px 16px 18px", "display": "flex", "flexDirection": "column", "gap": "4px", "minWidth": "0"}}>
+                      <span style={{"display": "flex", "alignItems": "center", "gap": "6px", "fontSize": "10px", "fontWeight": "800", "letterSpacing": "1.4px", "textTransform": "uppercase", "color": "#C2410C"}}>
+                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6">
+                          </path>
+                        </svg>
+                        Side event
+                      </span>
+                      <span style={{"fontSize": "17px", "fontWeight": "800", "lineHeight": "1.2"}}>
+                        Bowling or laser game
+                      </span>
+                      <span style={{"fontSize": "13px", "lineHeight": "1.4", "color": "#333"}}>
+                        Blow off some steam with the other teams before the home stretch.
+                      </span>
+                      <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "0.8px", "textTransform": "uppercase", "color": "#20417E"}}>
+                        Location TBA
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div style={{"padding": "0 14px", "minWidth": "0", "display": "flex", "flexDirection": "column"}}>
+                  <div style={{"flex": "1", "position": "relative", "transform": "rotate(1.5deg)", "background": "#fff", "color": "#001E62", "borderRadius": "18px", "display": "flex", "boxShadow": "0 18px 36px rgba(0,0,44,0.45)"}}>
+                    <span style={{"position": "absolute", "left": "66px", "top": "-9px", "width": "18px", "height": "18px", "borderRadius": "999px", "background": "#001E62"}}>
+                    </span>
+                    <span style={{"position": "absolute", "left": "66px", "bottom": "-9px", "width": "18px", "height": "18px", "borderRadius": "999px", "background": "#001E62"}}>
+                    </span>
+                    <div style={{"flex": "none", "width": "75px", "display": "flex", "flexDirection": "column", "alignItems": "center", "justifyContent": "center", "borderRight": "2px dashed rgba(0,30,98,0.3)", "padding": "16px 0", "color": "#C2410C"}}>
+                      <span style={{"fontSize": "30px", "fontWeight": "900", "lineHeight": "1"}}>
+                        7
+                      </span>
+                      <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "1px", "textTransform": "uppercase"}}>
+                        May
+                      </span>
+                    </div>
+                    <div style={{"padding": "16px 16px 16px 18px", "display": "flex", "flexDirection": "column", "gap": "4px", "minWidth": "0"}}>
+                      <span style={{"display": "flex", "alignItems": "center", "gap": "6px", "fontSize": "10px", "fontWeight": "800", "letterSpacing": "1.4px", "textTransform": "uppercase", "color": "#C2410C"}}>
+                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6">
+                          </path>
+                        </svg>
+                        Side event
+                      </span>
+                      <span style={{"fontSize": "17px", "fontWeight": "800", "lineHeight": "1.2"}}>
+                        Brunch with the finalists
+                      </span>
+                      <span style={{"fontSize": "13px", "lineHeight": "1.4", "color": "#333"}}>
+                        A relaxed brunch for the teams who made it to the final.
+                      </span>
+                      <span style={{"fontSize": "11px", "fontWeight": "800", "letterSpacing": "0.8px", "textTransform": "uppercase", "color": "#20417E"}}>
+                        L'Impression
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div style={{"padding": "4px 14px 0", "minWidth": "0", "display": "flex", "flexDirection": "column", "gap": "22px"}}>
+                  <div style={{"display": "flex", "flexDirection": "column", "gap": "9px", "paddingTop": "4px"}}>
+                    <span style={{"display": "flex", "alignItems": "center", "gap": "8px", "fontSize": "11px", "fontWeight": "800", "letterSpacing": "1.4px", "textTransform": "uppercase", "color": "#A9C3FF"}}>
+                      <span style={{"width": "8px", "height": "8px", "borderRadius": "999px", "background": "#7FA7FF"}}>
+                      </span>
+                      Workshops
+                    </span>
+                    <div style={{"display": "flex", "alignItems": "center", "gap": "10px", "fontSize": "13px", "lineHeight": "1.3"}}>
+                      <span style={{"flex": "none", "minWidth": "58px", "padding": "4px 8px", "borderRadius": "999px", "background": "rgba(127,167,255,0.18)", "color": "#A9C3FF", "fontSize": "11px", "fontWeight": "800", "textAlign": "center"}}>
+                        4 Mar
+                      </span>
+                      <span style={{"fontWeight": "600", "color": "rgba(255,255,255,0.9)"}}>
+                        Elevator pitch
+                      </span>
+                    </div>
+                    <div style={{"display": "flex", "alignItems": "center", "gap": "10px", "fontSize": "13px", "lineHeight": "1.3"}}>
+                      <span style={{"flex": "none", "minWidth": "58px", "padding": "4px 8px", "borderRadius": "999px", "background": "rgba(127,167,255,0.18)", "color": "#A9C3FF", "fontSize": "11px", "fontWeight": "800", "textAlign": "center"}}>
+                        11 Mar
+                      </span>
+                      <span style={{"fontWeight": "600", "color": "rgba(255,255,255,0.9)"}}>
+                        Visibility & community
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div style={{"padding": "4px 14px 0", "minWidth": "0", "display": "flex", "flexDirection": "column", "gap": "22px"}}>
+                  <div style={{"display": "flex", "flexDirection": "column", "gap": "9px", "paddingTop": "4px"}}>
+                    <span style={{"display": "flex", "alignItems": "center", "gap": "8px", "fontSize": "11px", "fontWeight": "800", "letterSpacing": "1.4px", "textTransform": "uppercase", "color": "#A9C3FF"}}>
+                      <span style={{"width": "8px", "height": "8px", "borderRadius": "999px", "background": "#7FA7FF"}}>
+                      </span>
+                      Workshops
+                    </span>
+                    <div style={{"display": "flex", "alignItems": "center", "gap": "10px", "fontSize": "13px", "lineHeight": "1.3"}}>
+                      <span style={{"flex": "none", "minWidth": "58px", "padding": "4px 8px", "borderRadius": "999px", "background": "rgba(127,167,255,0.18)", "color": "#A9C3FF", "fontSize": "11px", "fontWeight": "800", "textAlign": "center"}}>
+                        25 Mar
+                      </span>
+                      <span style={{"fontWeight": "600", "color": "rgba(255,255,255,0.9)"}}>
+                        Value proposition
+                      </span>
+                    </div>
+                    <div style={{"display": "flex", "alignItems": "center", "gap": "10px", "fontSize": "13px", "lineHeight": "1.3"}}>
+                      <span style={{"flex": "none", "minWidth": "58px", "padding": "4px 8px", "borderRadius": "999px", "background": "rgba(127,167,255,0.18)", "color": "#A9C3FF", "fontSize": "11px", "fontWeight": "800", "textAlign": "center"}}>
+                        1 Apr
+                      </span>
+                      <span style={{"fontWeight": "600", "color": "rgba(255,255,255,0.9)"}}>
+                        [Sustainability / Talent]
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div style={{"padding": "4px 14px 0", "minWidth": "0", "display": "flex", "flexDirection": "column", "gap": "22px"}}>
+                  <div style={{"display": "flex", "flexDirection": "column", "gap": "9px", "paddingTop": "4px"}}>
+                    <span style={{"display": "flex", "alignItems": "center", "gap": "8px", "fontSize": "11px", "fontWeight": "800", "letterSpacing": "1.4px", "textTransform": "uppercase", "color": "#A9C3FF"}}>
+                      <span style={{"width": "8px", "height": "8px", "borderRadius": "999px", "background": "#7FA7FF"}}>
+                      </span>
+                      Workshops
+                    </span>
+                    <div style={{"display": "flex", "alignItems": "center", "gap": "10px", "fontSize": "13px", "lineHeight": "1.3"}}>
+                      <span style={{"flex": "none", "minWidth": "58px", "padding": "4px 8px", "borderRadius": "999px", "background": "rgba(127,167,255,0.18)", "color": "#A9C3FF", "fontSize": "11px", "fontWeight": "800", "textAlign": "center"}}>
+                        15 Apr
+                      </span>
+                      <span style={{"fontWeight": "600", "color": "rgba(255,255,255,0.9)"}}>
+                        Business model
+                      </span>
+                    </div>
+                    <div style={{"display": "flex", "alignItems": "center", "gap": "10px", "fontSize": "13px", "lineHeight": "1.3"}}>
+                      <span style={{"flex": "none", "minWidth": "58px", "padding": "4px 8px", "borderRadius": "999px", "background": "rgba(127,167,255,0.18)", "color": "#A9C3FF", "fontSize": "11px", "fontWeight": "800", "textAlign": "center"}}>
+                        22 Apr
+                      </span>
+                      <span style={{"fontWeight": "600", "color": "rgba(255,255,255,0.9)"}}>
+                        Pricing & finances
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div style={{"padding": "4px 14px 0", "minWidth": "0", "display": "flex", "flexDirection": "column", "gap": "22px"}}>
+                  <div style={{"display": "flex", "flexDirection": "column", "gap": "9px", "paddingTop": "4px"}}>
+                    <span style={{"display": "flex", "alignItems": "center", "gap": "8px", "fontSize": "11px", "fontWeight": "800", "letterSpacing": "1.4px", "textTransform": "uppercase", "color": "#A9C3FF"}}>
+                      <span style={{"width": "8px", "height": "8px", "borderRadius": "999px", "background": "#7FA7FF"}}>
+                      </span>
+                      Workshops
+                    </span>
+                    <div style={{"display": "flex", "alignItems": "center", "gap": "10px", "fontSize": "13px", "lineHeight": "1.3"}}>
+                      <span style={{"flex": "none", "minWidth": "58px", "padding": "4px 8px", "borderRadius": "999px", "background": "rgba(127,167,255,0.18)", "color": "#A9C3FF", "fontSize": "11px", "fontWeight": "800", "textAlign": "center"}}>
+                        6 May
+                      </span>
+                      <span style={{"fontWeight": "600", "color": "rgba(255,255,255,0.9)"}}>
+                        Pitch deck
+                      </span>
+                    </div>
+                    <div style={{"display": "flex", "alignItems": "center", "gap": "10px", "fontSize": "13px", "lineHeight": "1.3"}}>
+                      <span style={{"flex": "none", "minWidth": "58px", "padding": "4px 8px", "borderRadius": "999px", "background": "rgba(127,167,255,0.18)", "color": "#A9C3FF", "fontSize": "11px", "fontWeight": "800", "textAlign": "center"}}>
+                        13 May
+                      </span>
+                      <span style={{"fontWeight": "600", "color": "rgba(255,255,255,0.9)"}}>
+                        Fundraising
+                      </span>
+                    </div>
+                    <div style={{"display": "flex", "alignItems": "center", "gap": "10px", "fontSize": "13px", "lineHeight": "1.3"}}>
+                      <span style={{"flex": "none", "minWidth": "58px", "padding": "4px 8px", "borderRadius": "999px", "background": "rgba(127,167,255,0.18)", "color": "#A9C3FF", "fontSize": "11px", "fontWeight": "800", "textAlign": "center"}}>
+                        20 May
+                      </span>
+                      <span style={{"fontWeight": "600", "color": "rgba(255,255,255,0.9)"}}>
+                        Legal, at Walder Wyss
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p className="cal-hint" style={{"margin": "-16px 0 0", "fontSize": "13px", "fontWeight": "700", "color": "#FF671F"}}>
+            Swipe to see the whole season →
+          </p>
+          <p style={{"margin": "0", "fontSize": "14px", "color": "rgba(255,255,255,0.72)"}}>
+            Workshops take place on Thursdays at Villanova (UNIL) unless stated otherwise. Dates may change; registered teams receive the detailed schedule.
+          </p>
         </div>
       </section>
       <section style={{padding: "112px 0"}}>
@@ -346,9 +774,9 @@ const ContestPage = () => {
               </span>
               <span style={{fontSize: "16px", lineHeight: "1.55"}}>
                 <strong>
-                  Teams of up to 6
+                  Solo or in a team of up to 5
                 </strong>
-                , with one project lead. Up to half the team can be recent alumni (graduated less than 3 years ago).
+                , with one project lead. Each person can only take part in one project.
               </span>
             </div>
             <div style={{background: "#112E69", borderRadius: "18px", padding: "22px 24px", display: "flex", gap: "16px", alignItems: "flex-start"}}>
@@ -359,7 +787,7 @@ const ContestPage = () => {
                 <strong>
                   Idea or prototype stage
                 </strong>
-                : not yet on the market, not yet funded.
+                : not yet on the market, not yet funded, and not entered in another competition at the same time.
               </span>
             </div>
             <div style={{background: "#112E69", borderRadius: "18px", padding: "22px 24px", display: "flex", gap: "16px", alignItems: "flex-start"}}>
@@ -368,9 +796,9 @@ const ContestPage = () => {
               </span>
               <span style={{fontSize: "16px", lineHeight: "1.55"}}>
                 <strong>
-                  Available a few times in Lausanne
+                  Available in Lausanne
                 </strong>{" "}
-                between March and May for the stages and workshops.
+                between March and May: the whole team attends the 4 stages, and at least one member each workshop.
               </span>
             </div>
           </div>
@@ -399,7 +827,7 @@ const ContestPage = () => {
                   Participant rules — START Contest 2027
                 </div>
                 <div style={{fontSize: "15px", lineHeight: "1.55", color: "rgba(255,255,255,0.82)"}}>
-                  Eligibility, mandatory attendance, selection and prizes. Read it before you apply: applying means you accept these rules.
+                  Eligibility, attendance, deadlines, integrity and sanctions. Read it before you apply: applying means you accept these rules.
                 </div>
               </div>
             </div>
@@ -571,6 +999,17 @@ const ContestPage = () => {
             </details>
             <details style={{background: "#112E69", borderRadius: "18px", padding: "22px 26px"}}>
               <summary style={{display: "flex", justifyContent: "space-between", gap: "16px", fontSize: "18px", fontWeight: "700"}}>
+                Can I apply alone?
+                <span className="faq-plus" style={{color: "#FF671F", fontSize: "24px", lineHeight: "1"}}>
+                  +
+                </span>
+              </summary>
+              <p style={{margin: "14px 0 0", fontSize: "16px", lineHeight: "1.6", color: "rgba(255,255,255,0.82)"}}>
+                Yes. You can take part solo or in a team of up to 5 people. The Contest is also a good place to meet a co-founder.
+              </p>
+            </details>
+            <details style={{background: "#112E69", borderRadius: "18px", padding: "22px 26px"}}>
+              <summary style={{display: "flex", justifyContent: "space-between", gap: "16px", fontSize: "18px", fontWeight: "700"}}>
                 I'm not at UNIL or EPFL. Can I apply?
                 <span className="faq-plus" style={{color: "#FF671F", fontSize: "24px", lineHeight: "1"}}>
                   +
@@ -599,7 +1038,7 @@ const ContestPage = () => {
                 </span>
               </summary>
               <p style={{margin: "14px 0 0", fontSize: "16px", lineHeight: "1.6", color: "rgba(255,255,255,0.82)"}}>
-                About [X] hours per week over 12 weeks. Stages and workshops are mandatory, so check your exam calendar before you apply.
+                About [X] hours per week over 12 weeks. At least one team member must attend each workshop, and the whole team must be present at the 4 selection stages. A missed stage or a late deliverable means exclusion, so check your exam calendar before you apply.
               </p>
             </details>
             <details style={{background: "#112E69", borderRadius: "18px", padding: "22px 26px"}}>
@@ -610,7 +1049,7 @@ const ContestPage = () => {
                 </span>
               </summary>
               <p style={{margin: "14px 0 0", fontSize: "16px", lineHeight: "1.6", color: "rgba(255,255,255,0.82)"}}>
-                You do. The jury and the organisers keep the information you share confidential.
+                You do. You decide what you reveal in your presentations, and START only communicates about your project using public or authorised content.
               </p>
             </details>
           </div>
@@ -625,9 +1064,9 @@ const ContestPage = () => {
               This is where it starts.
             </h2>
             <p style={{margin: "0", fontSize: "18px", lineHeight: "1.6", maxWidth: "560px"}}>
-              Applications for the 2027 edition close on
+              Applications for the 2027 edition close on{" "}
               <strong>
-                [DEADLINE DATE]
+                28 February 2027
               </strong>
               . It's free and takes 5 minutes.
             </p>
@@ -635,7 +1074,7 @@ const ContestPage = () => {
               Apply now ↗
             </a>
             <span style={{fontSize: "14px"}}>
-              Questions?
+              Questions?{" "}
               <span style={{color: "#00002C", fontWeight: "700"}}>
                 [contest email]
               </span>
